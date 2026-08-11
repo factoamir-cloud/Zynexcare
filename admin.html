@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zynex Care™ | Admin Control Panel & Management Dashboard</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="./src/admin.css" />
+</head>
+<body>
+
+  <!-- Admin Login Screen Overlay -->
+  <div class="admin-login-overlay" id="adminLoginOverlay">
+    <div class="login-box">
+      <img src="./zynex_logo.png" alt="Zynex Care Logo" class="login-logo" />
+      <h2>Admin Control Login</h2>
+      <p>Enter administrative access PIN to manage products and orders.</p>
+      
+      <form id="loginForm">
+        <div class="form-group">
+          <label>Admin PIN / Password</label>
+          <input type="password" id="adminPasswordInput" required placeholder="Default PIN: admin123" />
+        </div>
+        <button type="submit" class="btn-admin-primary full-width">Unlock Admin Control Panel</button>
+      </form>
+      <div style="margin-top: 1rem; text-align: center;">
+        <a href="index.html" class="link-muted"><i data-lucide="arrow-left"></i> Return to Live Customer Store</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Dashboard Container -->
+  <div class="admin-wrapper" id="adminMainWrapper" style="display: none;">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="admin-sidebar">
+      <div class="sidebar-header">
+        <img src="./zynex_logo.png" alt="Zynex Care Logo" class="sidebar-logo" />
+        <span class="badge-admin">Full Admin Control</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-btn active" data-tab="overview">
+          <i data-lucide="layout-dashboard"></i> Overview & Stats
+        </button>
+        <button class="nav-btn" data-tab="products">
+          <i data-lucide="package"></i> Product Catalogue (<span id="sidebarProductCount">0</span>)
+        </button>
+        <button class="nav-btn" data-tab="orders">
+          <i data-lucide="shopping-cart"></i> Orders & RFQs (<span id="sidebarOrderCount">0</span>)
+        </button>
+        <button class="nav-btn" data-tab="dealers">
+          <i data-lucide="users"></i> Dealer Applications (<span id="sidebarDealerCount">0</span>)
+        </button>
+        <button class="nav-btn" data-tab="settings">
+          <i data-lucide="settings"></i> Store Settings
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="index.html" class="btn-store-view" target="_blank">
+          <i data-lucide="external-link"></i> View Live Store
+        </a>
+        <button class="btn-logout" id="adminLogoutBtn">
+          <i data-lucide="log-out"></i> Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="admin-main">
+      
+      <!-- Top Bar -->
+      <header class="admin-topbar">
+        <div class="topbar-title">
+          <h1 id="pageTitle">Dashboard Overview</h1>
+          <p id="pageSub">Real-time control center for Zynex Care B2B operations.</p>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="whatsapp-status-chip">
+            <i data-lucide="phone"></i> WhatsApp: <strong id="adminWaDisplay">+91 6395718874</strong>
+          </div>
+          <div class="admin-user-profile">
+            <div class="user-avatar">SA</div>
+            <div class="user-info">
+              <strong>Super Admin</strong>
+              <span>system@zynexcare.com</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- TAB 1: OVERVIEW -->
+      <section class="tab-content active" id="tab-overview">
+        <!-- Stats Cards Row -->
+        <div class="stats-grid">
+          <div class="admin-stat-card">
+            <div class="stat-icon icon-blue"><i data-lucide="indian-rupee"></i></div>
+            <div class="stat-info">
+              <span>Total Estimated Revenue</span>
+              <h2 id="statTotalRevenue">₹ 24,85,000</h2>
+              <small class="text-green"><i data-lucide="trending-up"></i> +14.2% this month</small>
+            </div>
+          </div>
+
+          <div class="admin-stat-card">
+            <div class="stat-icon icon-orange"><i data-lucide="file-text"></i></div>
+            <div class="stat-info">
+              <span>Total Orders & RFQs</span>
+              <h2 id="statTotalOrders">124</h2>
+              <small class="text-blue">Direct WhatsApp & Form Orders</small>
+            </div>
+          </div>
+
+          <div class="admin-stat-card">
+            <div class="stat-icon icon-purple"><i data-lucide="boxes"></i></div>
+            <div class="stat-info">
+              <span>Active Catalogue SKUs</span>
+              <h2 id="statActiveSkus">10</h2>
+              <small>Bandages, Crepe, Gauze, Cotton, Belts</small>
+            </div>
+          </div>
+
+          <div class="admin-stat-card">
+            <div class="stat-icon icon-green"><i data-lucide="user-check"></i></div>
+            <div class="stat-info">
+              <span>Dealer Applications</span>
+              <h2 id="statDealerApps">18</h2>
+              <small class="text-green">Network Distributors</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Activity & Quick Controls -->
+        <div class="dashboard-split">
+          <div class="card-panel flex-1">
+            <div class="panel-header">
+              <h3>Recent Incoming B2B Orders</h3>
+              <button class="btn-text-blue" onclick="switchTab('orders')">View All</button>
+            </div>
+            <div class="table-responsive">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Customer Name</th>
+                    <th>Product / Items</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="overviewRecentOrdersTbody">
+                  <!-- Rendered JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card-panel width-340">
+            <div class="panel-header">
+              <h3>Quick Store Actions</h3>
+            </div>
+            <div class="quick-actions-list">
+              <button class="btn-action-card" onclick="openAddProductModal()">
+                <i data-lucide="plus-circle"></i>
+                <div>
+                  <strong>Add New Product SKU</strong>
+                  <span>Add Bandages, Crepe, Gauze, Cotton, Belts</span>
+                </div>
+              </button>
+              <button class="btn-action-card" onclick="switchTab('settings')">
+                <i data-lucide="sliders"></i>
+                <div>
+                  <strong>Update WhatsApp Hotline</strong>
+                  <span>Currently +91 6395718874</span>
+                </div>
+              </button>
+              <button class="btn-action-card" onclick="resetDefaultData()">
+                <i data-lucide="rotate-ccw"></i>
+                <div>
+                  <strong>Reset Demo Inventory</strong>
+                  <span>Restore default categories dataset</span>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: PRODUCTS CATALOGUE CONTROL -->
+      <section class="tab-content" id="tab-products">
+        <div class="card-panel">
+          <div class="panel-header flex-between">
+            <div>
+              <h3>Manage Product Catalogue</h3>
+              <p>Add, edit, or remove items across Bandages, Crepe, Gauze, Cotton, and Belts.</p>
+            </div>
+            <button class="btn-admin-primary" onclick="openAddProductModal()">
+              <i data-lucide="plus"></i> Add New Product
+            </button>
+          </div>
+
+          <!-- Product Filters Bar -->
+          <div class="admin-filter-bar">
+            <div class="search-box-admin">
+              <i data-lucide="search"></i>
+              <input type="text" id="adminProductSearch" placeholder="Filter by product title, SKU, TPI, or Quality..." />
+            </div>
+
+            <div class="filter-tabs-admin">
+              <button class="filter-tab active" data-cat="all">All</button>
+              <button class="filter-tab" data-cat="bandages">Bandages</button>
+              <button class="filter-tab" data-cat="crepe">Crepe</button>
+              <button class="filter-tab" data-cat="gauze">Gauze</button>
+              <button class="filter-tab" data-cat="cotton">Cotton</button>
+              <button class="filter-tab" data-cat="belt">Belt</button>
+            </div>
+          </div>
+
+          <!-- Product Management Table -->
+          <div class="table-responsive">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Image</th>
+                  <th>Product Name & SKU</th>
+                  <th>Category</th>
+                  <th>TPI (Density)</th>
+                  <th>Quality Grade</th>
+                  <th>Price / MRP</th>
+                  <th>Rating</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="productsTableTbody">
+                <!-- Rendered JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: ORDERS & RFQS -->
+      <section class="tab-content" id="tab-orders">
+        <div class="card-panel">
+          <div class="panel-header flex-between">
+            <div>
+              <h3>B2B Orders & Quote Requests</h3>
+              <p>Manage customer purchasing inquiries sent via website & WhatsApp.</p>
+            </div>
+            <button class="btn-outline-admin" onclick="exportOrdersCSV()">
+              <i data-lucide="download"></i> Export CSV Report
+            </button>
+          </div>
+
+          <div class="table-responsive">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Order Ref</th>
+                  <th>Date</th>
+                  <th>Hospital / Buyer</th>
+                  <th>Contact Info</th>
+                  <th>Items & SKUs</th>
+                  <th>Total Est. Value</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="ordersTableTbody">
+                <!-- Rendered JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: DEALER APPLICATIONS -->
+      <section class="tab-content" id="tab-dealers">
+        <div class="card-panel">
+          <div class="panel-header">
+            <h3>Dealership & Partner Network Applications</h3>
+            <p>Review distributor applications submitted through the Dealer Network portal.</p>
+          </div>
+
+          <div class="table-responsive">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Company Name</th>
+                  <th>Contact Person</th>
+                  <th>Email & Phone</th>
+                  <th>Territory / Region</th>
+                  <th>Distribution Volume</th>
+                  <th>GST / Drug License</th>
+                  <th>Status</th>
+                  <th>Decision</th>
+                </tr>
+              </thead>
+              <tbody id="dealersTableTbody">
+                <!-- Rendered JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: STORE SETTINGS -->
+      <section class="tab-content" id="tab-settings">
+        <div class="card-panel max-width-700">
+          <div class="panel-header">
+            <h3>Global Store Configurations</h3>
+            <p>Update hotline numbers, pincode delivery defaults, and admin credentials.</p>
+          </div>
+
+          <form id="storeSettingsForm" class="admin-form">
+            <div class="form-group">
+              <label>Official WhatsApp Ordering Number *</label>
+              <input type="text" id="settingWaNumber" value="+91 6395718874" required />
+            </div>
+
+            <div class="form-group">
+              <label>Official Contact Email *</label>
+              <input type="email" id="settingEmail" value="info@zynexcare.com" required />
+            </div>
+
+            <div class="form-group">
+              <label>Default Pincode Delivery Lead Time *</label>
+              <input type="text" id="settingPincodeLead" value="2 - 3 Business Days" required />
+            </div>
+
+            <div class="form-group">
+              <label>Admin Portal Password / PIN</label>
+              <input type="password" id="settingAdminPin" value="admin123" required />
+            </div>
+
+            <button type="submit" class="btn-admin-primary"><i data-lucide="save"></i> Save Global Configurations</button>
+          </form>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Add / Edit Product Modal -->
+  <div class="admin-modal-overlay" id="productModal">
+    <div class="admin-modal-container">
+      <button class="admin-modal-close" onclick="closeProductModal()"><i data-lucide="x"></i></button>
+      <div class="modal-header">
+        <h3 id="productModalTitle">Add New Product</h3>
+        <p>Fill product specifications to publish to customer store.</p>
+      </div>
+
+      <form id="productForm" class="admin-form">
+        <input type="hidden" id="pmEditId" value="" />
+
+        <div class="form-group">
+          <label>Product Name *</label>
+          <input type="text" id="pmName" required placeholder="e.g. ZynexCare™ High Elastic Crepe Bandage" />
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>Category *</label>
+            <select id="pmCategory" required>
+              <option value="bandages">Bandages</option>
+              <option value="crepe">Crepe</option>
+              <option value="gauze">Gauze</option>
+              <option value="cotton">Cotton</option>
+              <option value="belt">Belt</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>SKU Code *</label>
+            <input type="text" id="pmSku" required placeholder="e.g. ZYN-CRP-909" />
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>TPI (Threads Per Inch) Spec *</label>
+            <input type="text" id="pmTpi" required placeholder="e.g. 24x20 TPI Woven Fast Edges" />
+          </div>
+          <div class="form-group">
+            <label>Quality Grade Spec *</label>
+            <input type="text" id="pmQuality" required placeholder="e.g. Superfine 99% Pure Cotton Crepe Grade A" />
+          </div>
+        </div>
+
+        <div class="form-row-3">
+          <div class="form-group">
+            <label>Selling Price (₹) *</label>
+            <input type="number" id="pmPrice" required placeholder="145" />
+          </div>
+          <div class="form-group">
+            <label>MRP Price (₹) *</label>
+            <input type="number" id="pmMrp" required placeholder="280" />
+          </div>
+          <div class="form-group">
+            <label>Rating Badge</label>
+            <input type="text" id="pmRating" placeholder="4.9 ★ 1200" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Product Image File / Path</label>
+          <select id="pmImage">
+            <option value="./crepe_bandage.jpg">Crepe Bandage Roll (crepe_bandage.jpg)</option>
+            <option value="./sterile_wound_care.jpg">Sterile Wound Care Gauze (sterile_wound_care.jpg)</option>
+            <option value="./absorbent_cotton.jpg">Absorbent Cotton (absorbent_cotton.jpg)</option>
+            <option value="./surgical_gown_kit.jpg">Surgical Kit (surgical_gown_kit.jpg)</option>
+            <option value="./surgical_blades_set.jpg">Surgical Blades Set (surgical_blades_set.jpg)</option>
+            <option value="./n95_masks_box.jpg">Orthopedic / Masks Box (n95_masks_box.jpg)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Short Description Summary</label>
+          <textarea id="pmSummary" rows="2" placeholder="Brief summary of product features..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-admin-primary full-width" id="pmSubmitBtn">Save Product to Store</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="./src/logoBase64.js"></script>
+  <script src="./src/admin.js"></script>
+</body>
+</html>

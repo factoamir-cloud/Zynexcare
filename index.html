@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zynex Care™ | Premium Surgical, Bandages, Crepe, Gauze, Cotton & Belts</title>
+  <meta name="description" content="Zynex Care - Hospital Grade Bandages, Crepe Bandages, Gauze Swabs, Absorbent Cotton & Orthopedic Belts. WhatsApp: +91 6395718874, info@zynexcare.com." />
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Three.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="top-bar">
+    <div class="container flex-between">
+      <div class="top-info">
+        <span><i data-lucide="shield-check"></i> ISO 13485:2016 Certified Manufacturer</span>
+        <span class="divider">|</span>
+        <span><i data-lucide="mail"></i> info@zynexcare.com</span>
+      </div>
+      <div class="top-actions">
+        <a href="admin.html" target="_blank" class="phone-link" style="margin-right: 1rem; color: #a7f3d0;"><i data-lucide="shield"></i> Admin Portal</a>
+        <a href="https://wa.me/916395718874?text=%F0%9F%8F%A5%20*ZYNEX%20CARE%E2%84%A2%20B2B%20SALES%20HOTLINE*%0A%E2%94%81%E2%94%81%E2%94%81%E2%94%81%E2%94%81%E2%94%81%E2%94%81%E2%94%81%E2%94%81%E2%94%81%E2%94%81%E2%94%81%E2%94%81%E2%94%81%E2%94%81%E2%94%81%E2%94%81%E2%94%81%E2%94%81%E2%94%81%E2%94%81%E2%94%81%E2%94%81%E2%94%81%E2%94%81%E2%94%81%0AHello%20Zynex%20Care%20Sales%20Team%2C%20I%20am%20interested%20in%20your%20surgical%20catalogue%20(Bandages%2C%20Crepe%2C%20Gauze%2C%20Cotton%2C%20and%20Belts).%20Please%20send%20price%20list%20and%20wholesale%20dealership%20terms." target="_blank" class="phone-link"><i data-lucide="phone"></i> WhatsApp: +91 6395718874</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header Navigation (SurgiNatal-style Responsive Mobile & Desktop Layout) -->
+  <header class="navbar" id="navbar">
+    <div class="container flex-between">
+      <a href="#" class="brand-logo-wrap">
+        <div class="logo-hero-badge prominent-logo">
+          <img src="./zynex_logo.png" alt="Zynex Care Logo" class="official-logo-img" />
+        </div>
+      </a>
+
+      <!-- Desktop Search Bar -->
+      <div class="header-search-bar desktop-only">
+        <i data-lucide="search"></i>
+        <input type="text" id="headerSearchInput" placeholder="Search Bandages, Crepe, Gauze, Cotton, Belts..." />
+      </div>
+
+      <nav class="nav-links desktop-only" id="navLinks">
+        <a href="#catalogue" class="nav-item active">Catalogue</a>
+        <a href="#about" class="nav-item">About Us</a>
+        <a href="#calculator" class="nav-item">Volume Discount</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="https://wa.me/916395718874" target="_blank" class="icon-action-btn" title="WhatsApp Chat">
+          <i data-lucide="message-square" style="color: #25d366;"></i>
+        </a>
+        <button class="rfq-trigger-btn glow-3d" id="rfqDrawerBtn">
+          <i data-lucide="shopping-bag"></i>
+          <span class="desktop-only">Cart</span>
+          <span class="rfq-badge" id="rfqBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Pincode Delivery Bar -->
+  <div class="pincode-bar">
+    <div class="container flex-between">
+      <div class="pincode-left flex-align">
+        <i data-lucide="map-pin"></i>
+        <span>Select Pincode > <strong>110001 (Est. Delivery in 2 - 3 Business Days)</strong></span>
+      </div>
+      <div class="pincode-right desktop-only">
+        <span><i data-lucide="truck"></i> Free Express Shipping on Bulk Orders</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero Section with 3D Canvas -->
+  <section class="hero-section hero-3d">
+    <div id="hero3dCanvas" class="hero-3d-canvas"></div>
+    <div class="hero-wave-overlay"></div>
+
+    <div class="container hero-container">
+      <div class="hero-content">
+        <div class="badge-pill badge-3d">
+          <i data-lucide="award"></i> Premium Surgical & Wound Care
+        </div>
+        <h1 class="hero-title">
+          SURGICAL GRADE <br />
+          <span class="gradient-text-3d">BANDAGES, GAUZE & BELTS</span>
+        </h1>
+        <p class="hero-subtitle">
+          Direct factory wholesale supply of Elastic Crepe Bandages, Sterile Gauze Swabs, Absorbent Surgical Cotton, and Orthopedic Support Belts.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="#catalogue" class="btn-hero-primary btn-tilt"><i data-lucide="grid"></i> Shop Catalogue</a>
+          <a href="https://wa.me/916395718874?text=Hello%20Zynex%20Care%20Team%2C%20I%20want%20to%20order%20surgical%20products." target="_blank" class="btn-hero-secondary btn-tilt"><i data-lucide="message-square"></i> WhatsApp (+91 6395718874)</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="visual-card-glass card-3d-tilt">
+          <div class="card-badge glow">Zynex Care™ Official</div>
+          <div class="hero-logo-box">
+            <img src="./zynex_logo.png" alt="Zynex Care Logo" class="hero-logo-img" />
+          </div>
+          <div class="pills-grid">
+            <div class="pill-box-3d"><i data-lucide="check"></i> BANDAGES</div>
+            <div class="pill-box-3d"><i data-lucide="check"></i> CREPE</div>
+            <div class="pill-box-3d"><i data-lucide="check"></i> GAUZE</div>
+            <div class="pill-box-3d"><i data-lucide="check"></i> COTTON</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Category Quick Circle Selector (SurgiNatal Mobile Style) -->
+  <section class="category-strip-section">
+    <div class="container">
+      <h3 class="category-strip-title">Explore Top Categories</h3>
+      <div class="category-circle-grid" id="categoryCircleGrid">
+        <div class="category-circle-item active" data-category="all">
+          <div class="circle-icon-box"><i data-lucide="layers"></i></div>
+          <span>All Products</span>
+        </div>
+        <div class="category-circle-item" data-category="bandages">
+          <div class="circle-icon-box"><i data-lucide="activity"></i></div>
+          <span>Bandages</span>
+        </div>
+        <div class="category-circle-item" data-category="crepe">
+          <div class="circle-icon-box"><i data-lucide="shield"></i></div>
+          <span>Crepe</span>
+        </div>
+        <div class="category-circle-item" data-category="gauze">
+          <div class="circle-icon-box"><i data-lucide="box"></i></div>
+          <span>Gauze</span>
+        </div>
+        <div class="category-circle-item" data-category="cotton">
+          <div class="circle-icon-box"><i data-lucide="feather"></i></div>
+          <span>Cotton</span>
+        </div>
+        <div class="category-circle-item" data-category="belt">
+          <div class="circle-icon-box"><i data-lucide="heart-pulse"></i></div>
+          <span>Belt</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Catalogue Grid (SurgiNatal-style Compact Mobile & Premium Desktop Cards) -->
+  <section class="catalogue-section" id="catalogue">
+    <div class="container">
+      <!-- Search & Mobile Filter Bar -->
+      <div class="catalogue-controls">
+        <div class="search-box card-3d-tilt">
+          <i data-lucide="search"></i>
+          <input type="text" id="catalogueSearchInput" placeholder="Search Bandages, Crepe, Gauze, Cotton, Belts..." />
+          <button class="clear-search-btn" id="clearSearchBtn" style="display:none;"><i data-lucide="x"></i></button>
+        </div>
+
+        <div class="category-tabs" id="categoryTabs">
+          <button class="tab-btn active" data-category="all">All Products</button>
+          <button class="tab-btn" data-category="bandages">Bandages</button>
+          <button class="tab-btn" data-category="crepe">Crepe</button>
+          <button class="tab-btn" data-category="gauze">Gauze</button>
+          <button class="tab-btn" data-category="cotton">Cotton</button>
+          <button class="tab-btn" data-category="belt">Belt</button>
+        </div>
+      </div>
+
+      <!-- Catalogue Product Cards Grid -->
+      <div class="product-grid surg-grid" id="productGrid">
+        <!-- Rendered by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about-section" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-main-text">
+          <div class="section-tag">COMPANY PROFILE</div>
+          <h2 class="section-title">ABOUT <span class="text-blue">ZYNEX CARE</span></h2>
+          <div class="blue-line"></div>
+          <p class="lead-text">
+            Zynex Care is a trusted manufacturer and supplier of hospital grade surgical bandages, crepe, sterile gauze, absorbent cotton, and orthopedic belts.
+          </p>
+          <p class="body-text">
+            We focus on quality, reliability, and customer satisfaction, ensuring the best for healthcare professionals, hospitals, and patients nationwide.
+          </p>
+        </div>
+
+        <div class="value-props-box card-3d-tilt">
+          <h3 class="box-heading">Why Healthcare Facilities Trust Zynex Care</h3>
+          <div class="prop-item">
+            <div class="prop-icon"><i data-lucide="award"></i></div>
+            <div class="prop-content">
+              <h4>PREMIUM QUALITY</h4>
+              <p>High-grade raw materials and strict quality control at every step.</p>
+            </div>
+          </div>
+          <div class="prop-item">
+            <div class="prop-icon"><i data-lucide="truck"></i></div>
+            <div class="prop-content">
+              <h4>FAST & RELIABLE SUPPLY</h4>
+              <p>Efficient delivery to keep your hospital business running smoothly.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Volume Calculator Section -->
+  <section class="calculator-section" id="calculator">
+    <div class="container">
+      <div class="calc-card card-3d-tilt">
+        <div class="calc-header">
+          <div>
+            <div class="section-tag light">B2B ENGINE</div>
+            <h2>Volume Discount Estimator</h2>
+            <p>Calculate bulk savings on Bandages, Crepe, Gauze, Cotton, and Belts.</p>
+          </div>
+        </div>
+
+        <div class="calc-body-grid">
+          <div class="calc-controls">
+            <div class="form-group">
+              <label for="calcCategory">Select Product Line:</label>
+              <select id="calcCategory" class="calc-select">
+                <option value="bandages">Surgical Bandages & Elastic Rolls</option>
+                <option value="crepe">Elastic Crepe Bandages</option>
+                <option value="gauze">Sterile Gauze Swabs & Rolls</option>
+                <option value="cotton">Absorbent Surgical Cotton Wool</option>
+                <option value="belt">Orthopedic & Support Belts</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <div class="flex-between">
+                <label for="unitRange">Monthly Volume (Packs / Rolls):</label>
+                <span class="range-val" id="rangeVal">2,500 Packs</span>
+              </div>
+              <input type="range" id="unitRange" min="100" max="25000" step="100" value="2500" class="custom-slider" />
+            </div>
+          </div>
+
+          <div class="calc-results-card">
+            <div class="results-header">Estimated Terms</div>
+            <div class="res-row">
+              <span>Applied Discount:</span>
+              <strong id="resDiscountPercent" class="text-green">-18% Off List Price</strong>
+            </div>
+            <div class="res-total-box">
+              <span>Estimated Order Value</span>
+              <h3 id="resEstTotal">₹4,50,000</h3>
+            </div>
+            <button class="btn-primary full-width btn-3d-pulse" id="calcApplyBtn"><i data-lucide="send"></i> Request Quote on WhatsApp</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-main container">
+      <div class="footer-col brand-col">
+        <img src="./zynex_logo.png" alt="Zynex Care Logo" class="footer-logo-img" />
+        <p class="footer-desc">
+          Zynex Care - Hospital grade Bandages, Crepe, Gauze, Cotton & Belts. Contact us for direct wholesale quotes.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Product Categories</h4>
+        <ul>
+          <li><a href="#catalogue">Bandages</a></li>
+          <li><a href="#catalogue">Crepe Bandages</a></li>
+          <li><a href="#catalogue">Sterile Gauze</a></li>
+          <li><a href="#catalogue">Absorbent Cotton</a></li>
+          <li><a href="#catalogue">Orthopedic Belts</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col contact-col">
+        <h4>Direct Contact Info</h4>
+        <p><i data-lucide="phone"></i> <strong>WhatsApp / Call:</strong> <a href="https://wa.me/916395718874" class="footer-link">+91 6395718874</a></p>
+        <p><i data-lucide="mail"></i> <strong>Email:</strong> <a href="mailto:info@zynexcare.com" class="footer-link">info@zynexcare.com</a></p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container flex-between">
+        <p>&copy; 2026 Zynex Care™. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Sticky Navigation Bar (SurgiNatal Mobile Inspired) -->
+  <nav class="mobile-bottom-nav mobile-only">
+    <a href="#" class="mob-nav-item active">
+      <i data-lucide="home"></i>
+      <span>Home</span>
+    </a>
+    <a href="#catalogue" class="mob-nav-item">
+      <i data-lucide="grid"></i>
+      <span>Catalogue</span>
+    </a>
+    <button class="mob-nav-item mob-rfq-btn" id="mobRfqBtn">
+      <div class="mob-badge-wrap">
+        <i data-lucide="shopping-bag"></i>
+        <span class="mob-badge" id="mobRfqBadge">0</span>
+      </div>
+      <span>Cart</span>
+    </button>
+    <a href="https://wa.me/916395718874?text=Hello%20Zynex%20Care%20Sales%2C%20I%20want%20to%20buy%20products." target="_blank" class="mob-nav-item">
+      <i data-lucide="message-square" style="color:#25d366;"></i>
+      <span>WhatsApp</span>
+    </a>
+  </nav>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/916395718874?text=Hello%20Zynex%20Care%20Sales%20Team%2C%20I%20am%20interested%20in%20Bandages%2C%20Crepe%2C%20Gauze%2C%20Cotton%2C%20and%20Belts." target="_blank" class="whatsapp-float-btn glow-3d" title="Chat on WhatsApp (+91 6395718874)">
+    <i data-lucide="message-square"></i>
+    <span class="wa-tooltip">Direct WhatsApp</span>
+  </a>
+
+  <!-- Quick View Modal -->
+  <div class="modal-overlay" id="quickViewModal">
+    <div class="modal-container modal-large card-3d-tilt">
+      <button class="modal-close-btn" id="closeQuickViewModal"><i data-lucide="x"></i></button>
+      <div class="modal-body" id="modalProductContent"></div>
+    </div>
+  </div>
+
+  <!-- RFQ Cart Slide Drawer -->
+  <div class="drawer-overlay" id="rfqDrawerOverlay"></div>
+  <aside class="rfq-drawer" id="rfqDrawer">
+    <div class="drawer-header">
+      <div class="drawer-title flex-align">
+        <i data-lucide="shopping-bag"></i>
+        <h3>Cart Inquiry</h3>
+      </div>
+      <button class="drawer-close-btn" id="closeRfqDrawer"><i data-lucide="x"></i></button>
+    </div>
+
+    <div class="drawer-body">
+      <p class="drawer-info">Review selected products and send directly to WhatsApp (<strong>+91 6395718874</strong>).</p>
+      <div class="rfq-items-list" id="rfqItemsList"></div>
+    </div>
+
+    <div class="drawer-footer" id="rfqDrawerFooter">
+      <div class="rfq-summary-box">
+        <div class="flex-between">
+          <span>Total Selected SKUs:</span>
+          <strong id="rfqTotalSkus">0 SKUs</strong>
+        </div>
+      </div>
+      <button class="btn-whatsapp-buy full-width" onclick="sendCartToWhatsApp()" style="padding: 0.9rem; font-size: 1rem; justify-content: center;">
+        <i data-lucide="message-square"></i> Send Order to WhatsApp (+91 6395718874)
+      </button>
+    </div>
+  </aside>
+
+  <!-- Submit RFQ Modal -->
+  <div class="modal-overlay" id="submitRfqModal">
+    <div class="modal-container card-3d-tilt">
+      <button class="modal-close-btn" id="closeSubmitRfqModal"><i data-lucide="x"></i></button>
+      <div class="modal-header text-center">
+        <img src="./zynex_logo.png" alt="Zynex Care Logo" class="modal-logo-img" />
+        <h2>Submit Order Inquiry</h2>
+        <p>Direct WhatsApp Order to +91 6395718874 or email info@zynexcare.com</p>
+      </div>
+      <form id="rfqForm" class="modal-form">
+        <div class="form-group">
+          <label>Full Name / Business Name *</label>
+          <input type="text" required placeholder="e.g. Apex Hospital / Dr. Sharma" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Phone / WhatsApp *</label>
+            <input type="tel" required placeholder="+91 6395718874" />
+          </div>
+          <div class="form-group">
+            <label>Pincode & City *</label>
+            <input type="text" required placeholder="110001, New Delhi" />
+          </div>
+        </div>
+        <button type="submit" class="btn-whatsapp-buy full-width" style="padding: 0.85rem; justify-content: center; font-size: 1rem;">
+          <i data-lucide="message-square"></i> Send Order on WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="./src/logoBase64.js"></script>
+  <script src="./src/main.js"></script>
+</body>
+</html>
